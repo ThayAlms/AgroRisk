@@ -25,7 +25,7 @@ Esta é a versão consolidada apresentada na Sprint 4. Em relação às entregas
 - **Gestão Kanban da frota**, **telemetria ao vivo**, **análise explicável**, **relatórios históricos**, **mapeamento de riscos** e **central da seguradora**;
 - **Camada de IA**: explicação em linguagem natural por perfil (corretor, subscritor, analista de sinistros), detector de anomalias treinado com telemetria real e modelo supervisionado de eventos bloqueado até haver rótulos humanos verificados;
 - **Alertas no celular** por Web Push (criptografia `aes128gcm` + VAPID) e Telegram;
-- **Correções de segurança**: a API de dispositivos passou a falhar fechada em produção sem `DEVICE_API_KEY` (com comparação da chave em tempo constante), a senha das contas de demonstração saiu do repositório (vem de `DEMO_PASSWORD`) e arquivos com credenciais e links internos foram removidos;
+- **Correções de segurança**: a API de dispositivos passou a falhar fechada em produção sem `DEVICE_API_KEY` (com comparação da chave em tempo constante), a senha das contas de demonstração saiu do repositório (vem de `DEMO_PASSWORD`, e em produção as contas demo só são criadas com `SEED_DEMO_USERS=1`), o produtor não consegue mais transferir para si uma máquina de outro cliente, a exportação CSV neutraliza fórmulas, as respostas de erro 500 não expõem detalhes internos e arquivos com credenciais e links internos foram removidos;
 - Textos e rotas neutros: o perfil corporativo chama-se `seguradora` (página `/seguradora.html`, rota `/api/seguradora-portfolio`).
 
 ## Arquitetura
@@ -89,7 +89,7 @@ npm run preview
 
 Abra <http://localhost:4000>. O servidor de pré-visualização emula o roteamento da Vercel e usa **dados demonstrativos em memória** (frota, carteira e cenários de risco). As contas de demonstração são `produtor@agrorisk.demo` (portal do produtor) e `seguradora@agrorisk.demo` (central da seguradora).
 
-> **Senha das contas de demonstração:** não fica documentada no repositório. No ambiente local, sem a variável `DEMO_PASSWORD`, o sistema usa um valor padrão apenas de desenvolvimento definido em `lib/db.js`; em produção a senha vem obrigatoriamente de `DEMO_PASSWORD`. As credenciais e o link da demonstração online constam no **PDF de entrega**.
+> **Senha das contas de demonstração:** não fica documentada no repositório. No ambiente local, sem a variável `DEMO_PASSWORD`, o sistema usa um valor padrão apenas de desenvolvimento definido em `lib/db.js`; em produção as contas demo só são criadas ou redefinidas com `SEED_DEMO_USERS=1` e a senha em `DEMO_PASSWORD`. As credenciais e o link da demonstração online constam no **PDF de entrega**.
 
 Para simular o ESP32 enviando telemetria ao servidor local:
 
@@ -108,7 +108,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-`npm test` cobre integração híbrida (telemetria, GPS, zonas, CSV), score e frota, explicação, autenticação e isolamento de carteiras, modelo real e validação humana, Web Push, Telegram, relatórios e a autenticação de dispositivos (fail-closed).
+`npm test` cobre integração híbrida (telemetria, GPS, zonas, CSV), score e frota, explicação, autenticação e isolamento de carteiras, modelo real e validação humana, Web Push, Telegram, relatórios, autenticação de dispositivos (fail-closed), posse de máquinas entre clientes (IDOR) e endurecimento de segurança (seed de contas demo e CSV injection).
 
 ### 3. MVP Python
 
@@ -125,7 +125,7 @@ Gera `analise_risco.csv`, `resumo_risco.json`, `registros_rejeitados.csv` e `das
 - **Firmware**: copie `firmware/AgroRiskESP32/secrets.example.h` para `secrets.h` (não versionado), informe Wi-Fi, URL da API e `DEVICE_API_KEY` e grave pelo Arduino IDE. Ver [firmware/AgroRiskESP32/README.md](firmware/AgroRiskESP32/README.md) e [INTEGRACAO_BUZZER_ESP32.md](INTEGRACAO_BUZZER_ESP32.md).
 - **Gateway USB**: copie `.env.example` para `.env`, preencha `CLOUD_API_URL`, `DEVICE_ID` e `DEVICE_API_KEY` e rode `npm run gateway` (feche antes o Monitor Serial). Ver [gateway/README.md](gateway/README.md).
 - **Servidor local com porta serial**: `npm start` (porta 3000; usa o pacote `serialport`).
-- **Nuvem (Vercel + Neon)**: configure `DATABASE_URL`, `APP_SESSION_SECRET`, `DEVICE_API_KEY` e `DEMO_PASSWORD` nas variáveis de ambiente do projeto. Sem `DEVICE_API_KEY`, a API recusa toda telemetria em produção. Ver [docs/ARQUITETURA_VERCEL.md](docs/ARQUITETURA_VERCEL.md) e [docs/DBEAVER.md](docs/DBEAVER.md).
+- **Nuvem (Vercel + Neon)**: configure `DATABASE_URL`, `APP_SESSION_SECRET`, `DEVICE_API_KEY` e, para criar as contas demo, `SEED_DEMO_USERS=1` com `DEMO_PASSWORD` nas variáveis de ambiente do projeto. Sem `DEVICE_API_KEY`, a API recusa toda telemetria em produção. Ver [docs/ARQUITETURA_VERCEL.md](docs/ARQUITETURA_VERCEL.md) e [docs/DBEAVER.md](docs/DBEAVER.md).
 
 Arquivos `.env*` (exceto `.env.example`) e `secrets.h` estão no `.gitignore` e nunca devem ser versionados.
 
