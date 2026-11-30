@@ -14,7 +14,7 @@
   document.querySelectorAll('[data-demo]').forEach((button) => button.addEventListener('click', () => {
     email.value = button.dataset.demo;
     feedback.textContent = '';
-    email.focus();
+    password.focus();
   }));
 
   document.getElementById('toggle-password').addEventListener('click', (event) => {
@@ -29,7 +29,11 @@
     submit.disabled = true;
     submit.firstChild.textContent = 'AUTENTICANDO ';
     try {
-      const response = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email.value, password: password.value }) });
+      const body = JSON.stringify({ email: email.value, password: password.value });
+      password.value = '';
+      password.type = 'password';
+      document.getElementById('toggle-password').textContent = 'MOSTRAR';
+      const response = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Não foi possível entrar');
       location.assign(result.redirect);

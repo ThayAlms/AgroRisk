@@ -14,8 +14,9 @@ function demoUserExists(env) {
   assert.equal(demoUserExists({ NODE_ENV: 'production' }), 'nao');
   assert.equal(demoUserExists({ VERCEL: '1', DEMO_PASSWORD: 'x' }), 'nao');
   assert.equal(demoUserExists({ VERCEL: '1', SEED_DEMO_USERS: '1' }), 'nao');
+  assert.throws(() => demoUserExists({ VERCEL: '1', SEED_DEMO_USERS: '1', DEMO_PASSWORD: 'fraca' }), /12 caracteres/);
   // Produção com flag e senha por variável de ambiente: seed permitido.
-  assert.equal(demoUserExists({ VERCEL: '1', SEED_DEMO_USERS: '1', DEMO_PASSWORD: 'x' }), 'sim');
+  assert.equal(demoUserExists({ VERCEL: '1', SEED_DEMO_USERS: '1', DEMO_PASSWORD: 'Demo-Segura-2026!' }), 'sim');
   // Fora de produção (preview e testes): contas demo disponíveis.
   assert.equal(demoUserExists({}), 'sim');
 
