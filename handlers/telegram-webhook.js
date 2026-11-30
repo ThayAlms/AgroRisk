@@ -1,6 +1,6 @@
 const { consumeTelegramLinkCode, saveTelegramRecipient, deleteTelegramRecipient, listTelegramRecipients } = require('../lib/db');
 const { isConfigured, sendPlainMessage, escapeHtml } = require('../lib/telegram');
-const { json, method } = require('../lib/http');
+const { serverError, json, method } = require('../lib/http');
 
 // O Telegram repete a entrega de qualquer atualização que não receba 200, então esta rota
 // responde 200 mesmo quando ignora a mensagem: só um 200 encerra a fila do lado deles.
@@ -69,6 +69,6 @@ module.exports = async (request, response) => {
     const recipients = await listTelegramRecipients(link.deviceId);
     return acknowledge(response, { linked: true, deviceId: link.deviceId, operators: recipients.length });
   } catch (error) {
-    return json(response, 500, { error: error.message });
+    return serverError(response, error);
   }
 };

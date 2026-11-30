@@ -1,6 +1,6 @@
 const { saveLocation, getLatestTelemetry, getConfig, listDangerZones, saveTelemetry } = require('../lib/db');
 const { enrichTelemetry } = require('../lib/risk');
-const { json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
+const { serverError, json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['POST'])) return;
@@ -20,5 +20,5 @@ module.exports = async (request, response) => {
       usedAsDeviceFallback = true;
     }
     json(response, 200, { ...location, deviceGpsActive, usedAsDeviceFallback });
-  } catch (error) { json(response, 500, { error: error.message }); }
+  } catch (error) { serverError(response, error); }
 };

@@ -1,5 +1,5 @@
 const { getLearningReadiness, getActiveModel, getLatestModel } = require('../lib/db');
-const { json, method } = require('../lib/http');
+const { serverError, json, method } = require('../lib/http');
 
 const ANOMALY_TARGET = 'anomalia multivariada por equipamento';
 const EVENT_TARGET = 'evento humano confirmado nos próximos 30 minutos';
@@ -18,5 +18,5 @@ module.exports = async (request, response) => {
       eventModel: eventModel ? { version: eventModel.version, status: eventModel.status, algorithm: eventModel.algorithm, datasetRows: eventModel.datasetRows, datasetHash: eventModel.datasetHash, metrics: eventModel.validationMetrics, createdAt: eventModel.createdAt } : null,
       policy: 'Dados demonstrativos são excluídos. Somente rótulos humanos verificados treinam o modelo supervisionado.',
     });
-  } catch (error) { return json(response, 500, { error: error.message }); }
+  } catch (error) { return serverError(response, error); }
 };

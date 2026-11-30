@@ -1,7 +1,7 @@
 const { savePushSubscription, deletePushSubscription, listPushSubscriptions } = require('../lib/db');
 const { vapidKeysFromEnvironment } = require('../lib/webpush');
 const { sendTestAlert } = require('../lib/notify');
-const { json, method, deviceId } = require('../lib/http');
+const { serverError, json, method, deviceId } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['GET', 'POST', 'DELETE'])) return;
@@ -39,6 +39,6 @@ module.exports = async (request, response) => {
     const test = request.body?.sendTest ? await sendTestAlert(id, [saved]) : null;
     return json(response, 201, { subscribed: true, deviceId: id, test: test && { delivered: test.delivered, attempted: test.attempted } });
   } catch (error) {
-    return json(response, 500, { error: error.message });
+    return serverError(response, error);
   }
 };

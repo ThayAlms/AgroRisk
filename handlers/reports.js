@@ -1,12 +1,18 @@
 const { listTelemetryForReport, listSafetyLogsForReport } = require('../lib/db');
 const { buildReport, resolvePeriod, GROUPS } = require('../lib/reports');
-const { json, method } = require('../lib/http');
+const { serverError, json, method } = require('../lib/http');
 
 const GROUP_LABEL = Object.freeze({ fazenda: 'Fazenda', regiao: 'Região', equipamento: 'Equipamento', dia: 'Dia' });
 
+// Neutraliza injeção de fórmula em planilhas (CSV injection): textos iniciados
+// por = + - @ TAB ou CR recebem um apóstrofo. Números não são alterados.
+function neutralizeFormula(text) {
+  return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+}
+
 function csvCell(value) {
   const normalized = typeof value === 'number' && Number.isFinite(value) ? String(value).replace('.', ',')
-    : value == null ? '' : String(value);
+    : value == null ? '' : neutralizeFormula(String(value));
   return `"${normalized.replaceAll('"', '""')}"`;
 }
 
@@ -57,6 +63,6 @@ module.exports = async (request, response) => {
 
     return json(response, 200, report);
   } catch (error) {
-    return json(response, 500, { error: error.message });
+    return serverError(response, error);
   }
 };

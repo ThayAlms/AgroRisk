@@ -1,5 +1,5 @@
 const { listDangerZones, saveDangerZone, disableDangerZone } = require('../lib/db');
-const { json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
+const { serverError, json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
 
 function normalizeZone(input, device) {
   const coordinates = Array.isArray(input?.coordinates) ? input.coordinates.slice(0, 500).map((point) => [Number(point?.[0]), Number(point?.[1])]) : [];
@@ -40,5 +40,5 @@ module.exports = async (request, response) => {
     const zone = normalizeZone(request.body?.zone || request.body, id);
     if (!zone || zone.criticalMeters >= zone.warningMeters) return json(response, 400, { error: 'Zona perigosa inválida' });
     json(response, 201, await saveDangerZone(id, zone));
-  } catch (error) { json(response, 500, { error: error.message }); }
+  } catch (error) { serverError(response, error); }
 };

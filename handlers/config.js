@@ -1,5 +1,5 @@
 const { getConfig, saveConfig } = require('../lib/db');
-const { json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
+const { serverError, json, method, deviceId, authorizedZoneEditor } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['GET', 'PUT'])) return;
@@ -26,5 +26,5 @@ module.exports = async (request, response) => {
       return json(response, 400, { error: 'Configuração inválida' });
     }
     json(response, 200, await saveConfig(id, next));
-  } catch (error) { json(response, 500, { error: error.message }); }
+  } catch (error) { serverError(response, error); }
 };

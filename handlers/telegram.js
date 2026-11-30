@@ -1,7 +1,7 @@
 const { listTelegramRecipients, deleteTelegramRecipient, createTelegramLinkCode } = require('../lib/db');
 const { isConfigured, botUsername, deepLink } = require('../lib/telegram');
 const { sendTestAlert } = require('../lib/notify');
-const { json, method, deviceId, requestOrigin } = require('../lib/http');
+const { serverError, json, method, deviceId, requestOrigin } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['GET', 'POST', 'DELETE'])) return;
@@ -54,6 +54,6 @@ module.exports = async (request, response) => {
       instructions: 'Abra o link no celular do operador e toque em INICIAR no Telegram. O código vale uma vinculação e expira em 15 minutos.',
     });
   } catch (error) {
-    return json(response, 500, { error: error.message });
+    return serverError(response, error);
   }
 };

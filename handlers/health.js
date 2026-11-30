@@ -7,6 +7,7 @@ module.exports = async (request, response) => {
     await ensureSchema();
     json(response, 200, { ok: true, database: hasDatabase() ? 'postgresql' : 'memory', timestamp: new Date().toISOString() });
   } catch (error) {
-    json(response, 503, { ok: false, error: error.message });
+    console.error('[agrorisk]', error);
+    json(response, 503, { ok: false, error: 'Serviço indisponível' });
   }
 };

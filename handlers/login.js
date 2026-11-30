@@ -1,6 +1,6 @@
 const { authenticate, setSessionCookie, publicUser } = require('../lib/auth');
 const { addSafetyLog } = require('../lib/db');
-const { json, method } = require('../lib/http');
+const { serverError, json, method } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['POST'])) return;
@@ -11,6 +11,6 @@ module.exports = async (request, response) => {
     await addSafetyLog('__auth__', 'info', 'user-login', 'Acesso autenticado', { userId: user.id, role: user.role });
     return json(response, 200, { user: publicUser(user), redirect: user.role === 'seguradora' ? '/seguradora.html' : '/frota.html' });
   } catch (error) {
-    return json(response, 500, { error: error.message });
+    return serverError(response, error);
   }
 };

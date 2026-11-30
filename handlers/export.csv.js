@@ -2,10 +2,17 @@ const { listTelemetry, getConfig } = require('../lib/db');
 const { deviceId } = require('../lib/http');
 const { calculateStability } = require('../lib/risk');
 
+// Neutraliza injeção de fórmula em planilhas (CSV injection): textos iniciados
+// por = + - @ TAB ou CR recebem um apóstrofo. Números não são alterados.
+function neutralizeFormula(text) {
+  return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+}
+
 function cell(value) {
   const normalized = typeof value === 'number' && Number.isFinite(value) ? String(value).replace('.', ',')
     : typeof value === 'boolean' ? (value ? 'SIM' : 'NAO') : value;
-  const text = normalized == null ? '' : String(normalized);
+  const raw = normalized == null ? '' : String(normalized);
+  const text = typeof value === 'string' ? neutralizeFormula(raw) : raw;
   return `"${text.replaceAll('"', '""')}"`;
 }
 
@@ -50,5 +57,5 @@ module.exports = async (request, response) => {
     response.setHeader('Content-Type', 'text/csv; charset=utf-8');
     response.setHeader('Content-Disposition', 'attachment; filename="agrorisk-relatorio-operacional.csv"');
     response.status(200).send(`\uFEFF${csv}`);
-  } catch (error) { response.status(500).json({ error: error.message }); }
+  } catch (error) { console.error('[agrorisk]', error); response.status(500).json({ error: 'Erro interno. Tente novamente em instantes.' }); }
 };

@@ -1,5 +1,5 @@
 const { getLatestTelemetry, getConfig, getCommand, hasDatabase } = require('../lib/db');
-const { json, method, deviceId } = require('../lib/http');
+const { serverError, json, method, deviceId } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['GET'])) return;
@@ -23,6 +23,6 @@ module.exports = async (request, response) => {
       latest, config, command, storage: hasDatabase() ? 'postgresql' : 'memory',
     });
   } catch (error) {
-    json(response, 500, { error: error.message });
+    serverError(response, error);
   }
 };

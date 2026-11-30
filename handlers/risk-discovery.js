@@ -93,6 +93,6 @@ module.exports = async (request, response) => {
     const candidates = [...automaticWaterZones, ...reviewCandidates].sort((a, b) => a.distanceMeters - b.distanceMeters);
     json(response, 200, { candidates, center: { latitude, longitude }, radius, loadedAt: new Date().toISOString(), attribution: 'OpenStreetMap contributors' });
   } catch (error) {
-    json(response, 502, { error: error.name === 'TimeoutError' ? 'A busca no OpenStreetMap demorou demais. Tente novamente.' : error.message });
+    json(response, 502, { error: error.name === 'TimeoutError' ? 'A busca no OpenStreetMap demorou demais. Tente novamente.' : 'Falha ao consultar o OpenStreetMap. Tente novamente.' });
   }
 };

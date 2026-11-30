@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const { getLatestTelemetry, listTelemetry, listMachines, getActiveModel, getLatestModel, addAnalysisAuditLog } = require('../lib/db');
 const { generateExplanation } = require('../lib/explanation');
 const { ANOMALY_TARGET, detectAnomaly } = require('../lib/anomaly-model');
-const { json, method, deviceId } = require('../lib/http');
+const { serverError, json, method, deviceId } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['GET'])) return;
@@ -39,6 +39,6 @@ module.exports = async (request, response) => {
     });
     json(response, 200, analysis);
   } catch (error) {
-    json(response, 500, { error: error.message });
+    serverError(response, error);
   }
 };

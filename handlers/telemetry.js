@@ -3,7 +3,7 @@ const {
 } = require('../lib/db');
 const { enrichTelemetry } = require('../lib/risk');
 const { notifyOperators } = require('../lib/notify');
-const { json, method, deviceId, authorizedDevice, requestOrigin } = require('../lib/http');
+const { serverError, json, method, deviceId, authorizedDevice, requestOrigin } = require('../lib/http');
 
 module.exports = async (request, response) => {
   if (!method(request, response, ['POST'])) return;
@@ -36,5 +36,5 @@ module.exports = async (request, response) => {
     // O alerta no celular do operador nunca pode derrubar a ingestão de telemetria.
     const push = await notifyOperators(id, reading, null, { baseUrl: requestOrigin(request) }).catch((error) => ({ sent: 0, skipped: error.message }));
     json(response, 201, { accepted: true, telemetry: reading, command, log, push });
-  } catch (error) { json(response, 500, { error: error.message }); }
+  } catch (error) { serverError(response, error); }
 };
