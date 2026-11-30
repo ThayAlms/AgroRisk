@@ -1,5 +1,5 @@
 /* Service worker dos alertas do AgroRisk: recebe o push mesmo com o navegador fechado. */
-const FALLBACK = { title: 'AgroRisk', body: 'Nova condição operacional registrada.', url: '/index.html' };
+const FALLBACK = { title: 'AgroRisk', body: 'Nova condição operacional registrada.', url: '/telemetria.html' };
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));

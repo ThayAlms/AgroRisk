@@ -2,7 +2,7 @@
   "name": "AgroRisk · Alertas de operação",
   "short_name": "AgroRisk",
   "description": "Alertas de risco operacional para o operador da colheitadeira",
-  "start_url": "/index.html",
+  "start_url": "/telemetria.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

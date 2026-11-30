@@ -8,7 +8,7 @@ delete process.env.VAPID_PRIVATE_KEY;
 process.env.TELEGRAM_BOT_TOKEN = '123456:token-de-teste';
 process.env.TELEGRAM_BOT_USERNAME = 'AgroRiskTesteBot';
 process.env.TELEGRAM_WEBHOOK_SECRET = 'segredo-do-webhook';
-process.env.PUBLIC_APP_URL = 'https://agrorisk-sompo.vercel.app';
+process.env.PUBLIC_APP_URL = 'https://seu-projeto.vercel.app';
 process.env.PUSH_COOLDOWN_MINUTES = '5';
 
 const sent = [];
@@ -88,7 +88,7 @@ async function main() {
   assert.strictEqual(String(message.payload.chat_id), '555001');
   assert.strictEqual(message.payload.parse_mode, 'HTML');
   assert.match(message.payload.text, /Risco alto/);
-  assert.strictEqual(message.payload.reply_markup.inline_keyboard[0][0].url, 'https://agrorisk-sompo.vercel.app/index.html?deviceId=colheitadeira-01');
+  assert.strictEqual(message.payload.reply_markup.inline_keyboard[0][0].url, 'https://seu-projeto.vercel.app/telemetria.html?deviceId=colheitadeira-01');
 
   // 5b. O endereço observado na requisição vence PUBLIC_APP_URL: o link precisa
   // apontar para onde o sistema está sendo acessado de fato (preview, túnel, produção).
@@ -99,7 +99,7 @@ async function main() {
   await invoke(telemetry, { ...critical, headers: { 'x-forwarded-host': 'tunel-de-teste.exemplo', 'x-forwarded-proto': 'https' }, body: { ...critical.body, distanceCm: 4 } });
   const routed = sent.find((item) => String(item.payload.chat_id) === '555007');
   assert.ok(routed, 'o operador recém-vinculado deveria receber o alerta em curso');
-  assert.strictEqual(routed.payload.reply_markup.inline_keyboard[0][0].url, 'https://tunel-de-teste.exemplo/index.html?deviceId=colheitadeira-01');
+  assert.strictEqual(routed.payload.reply_markup.inline_keyboard[0][0].url, 'https://tunel-de-teste.exemplo/telemetria.html?deviceId=colheitadeira-01');
   await invoke(telegramHandler, { method: 'DELETE', query: { deviceId: 'colheitadeira-01', chatId: '555007' } });
 
   // 6. A mesma regra de silêncio vale para o canal novo.

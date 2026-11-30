@@ -1,10 +1,10 @@
 {
-  "name": "monitor-colheitadeira",
+  "name": "agrorisk",
   "version": "1.0.0",
   "private": true,
-  "description": "Dashboard em tempo real para os sensores da colheitadeira",
+  "description": "AgroRisk: monitoramento de risco operacional de máquinas agrícolas com score explicável (0-100)",
   "scripts": {
-    "test": "node scripts/test-hybrid.js && node scripts/test-risk-fleet.js && node scripts/test-explanation.js && node scripts/test-auth-portfolio.js && node scripts/test-real-model.js && node scripts/test-push.js && node scripts/test-push-flow.js && node scripts/test-telegram.js && node scripts/test-reports.js",
+    "test": "node scripts/test-hybrid.js && node scripts/test-risk-fleet.js && node scripts/test-explanation.js && node scripts/test-auth-portfolio.js && node scripts/test-real-model.js && node scripts/test-push.js && node scripts/test-push-flow.js && node scripts/test-telegram.js && node scripts/test-reports.js && node scripts/test-device-auth.js",
     "push:keys": "node scripts/generate-vapid.js",
     "telegram:webhook": "node --env-file-if-exists=.env.local scripts/setup-telegram-webhook.js",
     "train:model": "node --env-file-if-exists=.env.local scripts/train-risk-model.js",
@@ -12,6 +12,7 @@
     "train:event": "node --env-file-if-exists=.env.local scripts/train-event-model.js",
     "enrich:weather": "node --env-file-if-exists=.env.local scripts/enrich-weather.js",
     "start": "node local-server.js",
+    "preview": "node scripts/preview-server.js",
     "dev": "node --watch local-server.js",
     "gateway": "powershell -NoProfile -ExecutionPolicy Bypass -File gateway/start-gateway.ps1",
     "smoke:cloud": "node --env-file-if-exists=.vercel/.env.production.local scripts/smoke-cloud.js",
