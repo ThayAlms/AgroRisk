@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="required-role" content="farmer">
-  <meta name="description" content="Mapeamento híbrido de áreas de risco do Sompo Agro Risk">
-  <title>Sompo Agro Risk • Mapeamento de Riscos</title>
+  <meta name="description" content="Mapeamento híbrido de áreas de risco do AgroRisk">
+  <title>AgroRisk • Mapeamento de Riscos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,10 +19,10 @@
 </head>
 <body>
   <div class="utility"><div class="utility-inner"><a href="#">Portal do Corretor</a><a href="#">Portal do Segurado</a><a href="#">Atendimento</a></div></div>
-  <header class="header"><nav class="nav"><img class="logo" src="/sompo-logo.png" alt="Sompo"><div class="links"><a href="/frota.html">Gestão da Frota</a><a href="/analise.html">Análise Explicável</a>
-        <a href="/relatorios.html">Relatórios</a><a href="/sompo-agro-risk.html">Monitoramento</a><a href="/mapeamento-riscos.html" class="active">Mapeamento de Riscos</a><a class="portal" href="/api/export.csv">EXPORTAR RELATÓRIO</a></div></nav></header>
+  <header class="header"><nav class="nav"><img class="logo" src="/logo-seguradora.png" alt="Logo da seguradora parceira"><div class="links"><a href="/frota.html">Gestão da Frota</a><a href="/analise.html">Análise Explicável</a>
+        <a href="/relatorios.html">Relatórios</a><a href="/telemetria.html">Monitoramento</a><a href="/mapeamento-riscos.html" class="active">Mapeamento de Riscos</a><a class="portal" href="/api/export.csv">EXPORTAR RELATÓRIO</a></div></nav></header>
   <div class="subnav"><div class="subnav-inner"><span>Início / Gestão de Riscos / Mapeamento híbrido</span><span id="connection" class="connection"><i></i>Conectando ao equipamento...</span></div></div>
-  <section class="hero"><div class="hero-inner"><span class="eyebrow">SOMPO AGRO RISK</span><h1>Mapeamento de riscos da região FIAP</h1><p>O mapa permanece centrado na FIAP Paulista, cobre 25 km e destaca em vermelho rios e outras áreas de risco confirmadas.</p></div></section>
+  <section class="hero"><div class="hero-inner"><span class="eyebrow">AGRORISK</span><h1>Mapeamento de riscos da região FIAP</h1><p>O mapa permanece centrado na FIAP Paulista, cobre 25 km e destaca em vermelho rios e outras áreas de risco confirmadas.</p></div></section>
   <main class="page">
     <section class="workspace">
       <article class="card"><div class="card-title"><div><h2>Mapa operacional — FIAP Paulista</h2><p>Região fixa de 25 km • geofence em azul • riscos em vermelho • atenção em laranja</p></div><span id="mapping-state" class="pill safe">REGIÃO FIAP FIXA</span></div><div class="map-wrap"><div id="map"></div><div id="location-panel" class="location-panel"><strong>LOCALIZAÇÃO DESTE COMPUTADOR (OPCIONAL)</strong><small id="location-help">A região permanece fixa na FIAP Paulista. Autorize apenas se quiser visualizar sua posição no mapa.</small><button id="locate-me" class="primary">MOSTRAR MINHA POSIÇÃO</button></div><div class="map-legend"><span><i class="safe-area"></i>Geofence/área de 25 km</span><span><i class="warning-area"></i>Faixa de atenção até 10 m</span><span><i class="risk-area"></i>Lago, rio ou área de risco</span></div><div class="map-tag"><small>REGIÃO DE MONITORAMENTO</small><strong id="region-radius">25 km ao redor da FIAP Paulista</strong><small>CENTRO FIXO DA GEOFENCE</small><strong id="fence-center">FIAP Paulista — Av. Paulista, 1106</strong></div></div></article>

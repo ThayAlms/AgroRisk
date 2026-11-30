@@ -12,7 +12,7 @@ import pandas as pd
 
 
 def exibir_resumo(resultados: pd.DataFrame, rejeitados: pd.DataFrame) -> None:
-    print("\n=== SOMPO AGRO RISK | RESUMO DO PROCESSAMENTO ===")
+    print("\n=== AGRORISK | RESUMO DO PROCESSAMENTO ===")
     print(f"Leituras processadas: {len(resultados)} | Rejeitadas: {len(rejeitados)}")
     if resultados.empty:
         print("Nenhuma leitura valida para analise.")
@@ -70,7 +70,7 @@ def gerar_dashboard(resultados: pd.DataFrame, caminho: str | Path) -> None:
         eixos[1].set_xlabel("Leitura")
         eixos[1].set_ylabel("Score (0-100)")
         eixos[1].set_title("Evolucao do score operacional")
-    fig.suptitle("Sompo Seguros - AgroRisk MVP", fontsize=14, fontweight="bold")
+    fig.suptitle("AgroRisk MVP - Risco operacional de máquinas agrícolas", fontsize=14, fontweight="bold")
     fig.tight_layout()
     fig.savefig(caminho, dpi=150, bbox_inches="tight")
     plt.close(fig)

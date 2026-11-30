@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS app_users (
   id TEXT PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
   name TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('farmer', 'sompo')),
+  role TEXT NOT NULL CHECK (role IN ('farmer', 'seguradora')),
   customer_id TEXT REFERENCES insurance_customers(id),
   password_hash TEXT NOT NULL,
   active BOOLEAN NOT NULL DEFAULT TRUE,

@@ -17,12 +17,12 @@ async function main() {
   assert.equal(anomalous.anomalous, true);
   assert.ok(anomalous.unusualFeatures.length >= 2);
 
-  const farmer = await getUserByEmail('donodafazenda@sompo.com');
-  const sompo = await getUserByEmail('sompo@sompo.com');
+  const farmer = await getUserByEmail('produtor@agrorisk.demo');
+  const seguradora = await getUserByEmail('seguradora@agrorisk.demo');
   const event = await saveEventLabel(farmer, { deviceId: 'trator-demo-09', eventType: 'rollover', outcome: 'near_miss', severity: 'high' });
   assert.equal(event.source, 'demo', 'cenários demonstrativos precisam ser marcados como demo');
   assert.equal(event.verificationStatus, 'pending');
-  await reviewEventLabel(sompo, event.id, 'verified');
+  await reviewEventLabel(seguradora, event.id, 'verified');
   assert.equal((await listVerifiedEventLabels()).some((item) => item.id === event.id), false, 'rótulos demo não podem entrar no treino');
 
   await saveWeatherContext({ deviceId: 'machine-1', observedDate: '2026-01-01', latitude: -12.5, longitude: -55.7, source: 'NASA_POWER_DAILY', payload: { temperatureC: 29 } });

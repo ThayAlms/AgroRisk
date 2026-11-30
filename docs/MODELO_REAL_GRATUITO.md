@@ -7,7 +7,7 @@ A primeira camada continua sendo o score determinístico `operational-risk-v1`. 
 A segunda camada possui dois modelos independentes:
 
 1. **Detector de anomalias por equipamento.** Aprende medianas e dispersões robustas (MAD) do histórico real de cada máquina. Sinaliza mudança de comportamento e indica quais variáveis mais se afastaram da rotina. Pode funcionar sem rótulos, mas sua saída é apenas consultiva.
-2. **Preditor supervisionado de evento confirmado.** Regressão logística que usa telemetria e clima para estimar um evento humano confirmado nos 30 minutos seguintes. Só pode ser ativado depois que produtores registrarem ocorrências e a SOMPO as verificar.
+2. **Preditor supervisionado de evento confirmado.** Regressão logística que usa telemetria e clima para estimar um evento humano confirmado nos 30 minutos seguintes. Só pode ser ativado depois que produtores registrarem ocorrências e a seguradora as verificar.
 
 ## Proteções contra um modelo fictício
 
@@ -30,7 +30,7 @@ telemetria real -> detector de anomalias -> sinal consultivo
        |                                      |
        +-> produtor relata ocorrência --------+
                               |
-                         SOMPO verifica
+                         seguradora verifica
                               |
                    base supervisionada elegível
                               |

@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="required-role" content="farmer">
-  <meta name="description" content="Protótipo Sompo Agro Risk para gestão de riscos e telemetria de equipamentos agrícolas">
-  <title>Sompo Agro Risk • Telemetria</title>
+  <meta name="description" content="Protótipo AgroRisk para gestão de riscos e telemetria de equipamentos agrícolas">
+  <title>AgroRisk • Telemetria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -31,10 +31,10 @@
 </head>
 <body>
   <div class="utility"><div class="utility-inner"><a href="#">Portal do Corretor</a><a href="#">Portal do Segurado</a><a href="#">Atendimento</a></div></div>
-  <header class="main-header"><nav class="main-nav"><img class="logo" src="/sompo-logo.png" alt="Sompo"><div class="navlinks"><a href="/frota.html">Gestão da Frota</a><a href="/analise.html">Análise Explicável</a>
-        <a href="/relatorios.html">Relatórios</a><a href="/sompo-agro-risk.html" class="active">Monitoramento</a><a href="/mapeamento-riscos.html">Mapeamento de Riscos</a><a id="export-report" class="portal" href="/api/export.csv">EXPORTAR RELATÓRIO</a></div></nav></header>
+  <header class="main-header"><nav class="main-nav"><img class="logo" src="/logo-seguradora.png" alt="Logo da seguradora parceira"><div class="navlinks"><a href="/frota.html">Gestão da Frota</a><a href="/analise.html">Análise Explicável</a>
+        <a href="/relatorios.html">Relatórios</a><a href="/telemetria.html" class="active">Monitoramento</a><a href="/mapeamento-riscos.html">Mapeamento de Riscos</a><a id="export-report" class="portal" href="/api/export.csv">EXPORTAR RELATÓRIO</a></div></nav></header>
   <div class="subnav"><div class="subnav-inner"><span class="breadcrumb">Início / Gestão de Riscos / Equipamentos Agrícolas</span><span id="connection" class="connection offline"><i></i>Conectando ao equipamento...</span></div></div>
-  <section class="hero"><div class="hero-inner"><div><span class="eyebrow">SOMPO AGRO RISK</span><h1>Proteção inteligente para sua operação agrícola</h1><p>Telemetria da colheitadeira, prevenção de acidentes e controle da área segurada em tempo real.</p></div><div class="hero-state"><div class="shield">✓</div><div><div id="safety-status" class="safety safe">OPERAÇÃO NORMAL</div><small id="last-update">Sincronizando sensores...</small></div></div></div></section>
+  <section class="hero"><div class="hero-inner"><div><span class="eyebrow">AGRORISK</span><h1>Proteção inteligente para sua operação agrícola</h1><p>Telemetria da colheitadeira, prevenção de acidentes e controle da área segurada em tempo real.</p></div><div class="hero-state"><div class="shield">✓</div><div><div id="safety-status" class="safety safe">OPERAÇÃO NORMAL</div><small id="last-update">Sincronizando sensores...</small></div></div></div></section>
   <main class="page">
     <section id="connection-fallback" class="connection-fallback" hidden><div class="fallback-icon">USB</div><div><strong>ESP32 sem Wi-Fi ou sem telemetria</strong><p>Conecte o ESP32 ao notebook pelo cabo USB e inicie o Gateway AgroRisk. O painel voltará automaticamente quando receber os dados.</p></div><code>npm run gateway</code></section>
     <p class="section-label">PAINEL DE MONITORAMENTO</p>

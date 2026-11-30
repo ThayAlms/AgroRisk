@@ -78,7 +78,7 @@
   function openCustomer(id) {
     const customer = portfolio.contractors.find((item) => item.id === id);
     if (!customer) return;
-    $('customer-detail').innerHTML = `<div class="detail-head"><span class="section-kicker">DOSSIÊ DO SEGURADO</span><h2>${escapeHtml(customer.name)}</h2><p>${escapeHtml(customer.ownerName)} · ${escapeHtml(customer.document)} · ${escapeHtml(customer.email)}</p></div><span class="risk-chip ${customer.risk.level.toLowerCase()}">${levelNames[customer.risk.level]} · ${customer.risk.score ?? '—'}/100</span><div class="detail-grid"><div><span>VALOR SEGURADO</span><strong>${money(customer.policy?.insured)}</strong></div><div><span>PRÊMIO ANUAL</span><strong>${money(customer.policy?.premium)}</strong></div><div><span>FRANQUIA</span><strong>${money(customer.policy?.deductible)}</strong></div><div><span>APÓLICE</span><strong>${escapeHtml(customer.policy?.number || '—')}</strong></div><div><span>ÁREA PRODUTIVA</span><strong>${Number(customer.hectares).toLocaleString('pt-BR')} ha</strong></div><div><span>GESTOR SOMPO</span><strong>${escapeHtml(customer.manager)}</strong></div></div><div class="detail-note"><strong>Leitura prioritária:</strong> ${escapeHtml(customer.risk.reason)} A telemetria é evidência de apoio e deve ser confrontada com vistoria e documentos.</div>`;
+    $('customer-detail').innerHTML = `<div class="detail-head"><span class="section-kicker">DOSSIÊ DO SEGURADO</span><h2>${escapeHtml(customer.name)}</h2><p>${escapeHtml(customer.ownerName)} · ${escapeHtml(customer.document)} · ${escapeHtml(customer.email)}</p></div><span class="risk-chip ${customer.risk.level.toLowerCase()}">${levelNames[customer.risk.level]} · ${customer.risk.score ?? '—'}/100</span><div class="detail-grid"><div><span>VALOR SEGURADO</span><strong>${money(customer.policy?.insured)}</strong></div><div><span>PRÊMIO ANUAL</span><strong>${money(customer.policy?.premium)}</strong></div><div><span>FRANQUIA</span><strong>${money(customer.policy?.deductible)}</strong></div><div><span>APÓLICE</span><strong>${escapeHtml(customer.policy?.number || '—')}</strong></div><div><span>ÁREA PRODUTIVA</span><strong>${Number(customer.hectares).toLocaleString('pt-BR')} ha</strong></div><div><span>GESTOR DA SEGURADORA</span><strong>${escapeHtml(customer.manager)}</strong></div></div><div class="detail-note"><strong>Leitura prioritária:</strong> ${escapeHtml(customer.risk.reason)} A telemetria é evidência de apoio e deve ser confrontada com vistoria e documentos.</div>`;
     $('customer-dialog').showModal();
   }
 
@@ -132,7 +132,7 @@
   async function load() {
     $('refresh').disabled = true;
     try {
-      const response = await fetch('/api/sompo-portfolio', { cache: 'no-store' });
+      const response = await fetch('/api/seguradora-portfolio', { cache: 'no-store' });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Não foi possível carregar a carteira');
       portfolio = result;

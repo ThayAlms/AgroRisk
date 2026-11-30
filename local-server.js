@@ -9,7 +9,7 @@ const { prepareFleetMachine, sortFleet, summarizeFleet } = require('./lib/fleet'
 const { generateExplanation } = require('./lib/explanation');
 const { getActiveModel, getLatestModel } = require('./lib/db');
 const { authenticate, readSession, setSessionCookie, clearSessionCookie, publicUser } = require('./lib/auth');
-const { buildSompoPortfolio } = require('./lib/portfolio');
+const { buildSeguradoraPortfolio } = require('./lib/portfolio');
 const { ANOMALY_TARGET, detectAnomaly } = require('./lib/anomaly-model');
 const { notifyOperators, sendTestAlert } = require('./lib/notify');
 const { vapidKeysFromEnvironment } = require('./lib/webpush');
@@ -206,7 +206,7 @@ async function refreshDangerZones(latitude, longitude, force = false) {
   dangerRefreshInProgress = true;
   try {
     const response = await fetch('https://overpass-api.de/api/interpreter', {
-      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'SompoAgroRiskPrototype/1.0' },
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'AgroRiskPrototype/1.0' },
       body: new URLSearchParams({ data: overpassQuery(latitude, longitude) }), signal: AbortSignal.timeout(25_000),
     });
     if (!response.ok) throw new Error(`Overpass respondeu ${response.status}`);
@@ -480,7 +480,7 @@ const server = http.createServer(async (request, response) => {
       const user = await authenticate(body.email, body.password);
       if (!user) return sendJson(response, 401, { error: 'E-mail ou senha inválidos' });
       setSessionCookie(request, response, user);
-      return sendJson(response, 200, { user: publicUser(user), redirect: user.role === 'sompo' ? '/sompo.html' : '/frota.html' });
+      return sendJson(response, 200, { user: publicUser(user), redirect: user.role === 'seguradora' ? '/seguradora.html' : '/frota.html' });
     }
     if (request.method === 'GET' && url.pathname === '/api/session') {
       const user = readSession(request);
@@ -492,9 +492,9 @@ const server = http.createServer(async (request, response) => {
     }
     const authenticatedUser = readSession(request);
     if ((url.pathname.startsWith('/api/') || url.pathname === '/events') && !authenticatedUser) return sendJson(response, 401, { error: 'Autenticação necessária' });
-    if (request.method === 'GET' && url.pathname === '/api/sompo-portfolio') {
-      if (authenticatedUser.role !== 'sompo') return sendJson(response, 403, { error: 'Acesso exclusivo Sompo' });
-      return sendJson(response, 200, await buildSompoPortfolio());
+    if (request.method === 'GET' && url.pathname === '/api/seguradora-portfolio') {
+      if (authenticatedUser.role !== 'seguradora') return sendJson(response, 403, { error: 'Acesso exclusivo da seguradora' });
+      return sendJson(response, 200, await buildSeguradoraPortfolio());
     }
     if (request.method === 'GET' && url.pathname === '/api/fleet') {
       const latestByDevice = new Map();

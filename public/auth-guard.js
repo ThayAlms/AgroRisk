@@ -8,12 +8,12 @@
   fetch('/api/session', { cache: 'no-store' }).then(async (response) => {
     if (!response.ok) throw new Error('unauthenticated');
     const { user } = await response.json();
-    if (requiredRole && user.role !== requiredRole) return location.replace(user.role === 'sompo' ? '/sompo.html' : '/frota.html');
+    if (requiredRole && user.role !== requiredRole) return location.replace(user.role === 'seguradora' ? '/seguradora.html' : '/frota.html');
     document.documentElement.classList.remove('auth-pending');
     window.agroRiskUser = user;
     const showAccount = () => {
       document.querySelectorAll('[data-user-name]').forEach((element) => { element.textContent = user.name; });
-      document.querySelectorAll('[data-user-role]').forEach((element) => { element.textContent = user.role === 'sompo' ? 'Equipe Sompo' : 'Produtor'; });
+      document.querySelectorAll('[data-user-role]').forEach((element) => { element.textContent = user.role === 'seguradora' ? 'Equipe Seguradora' : 'Produtor'; });
       if (!document.querySelector('.auth-account') && requiredRole === 'farmer') {
         const account = document.createElement('div');
         account.className = 'auth-account';

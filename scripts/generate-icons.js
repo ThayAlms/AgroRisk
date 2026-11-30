@@ -7,7 +7,7 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 
 const OUTPUT_DIR = path.join(__dirname, '..', 'public', 'icons');
-const BRAND = [183, 0, 33];      // vermelho Sompo, amostrado do logo oficial
+const BRAND = [183, 0, 33];      // vermelho da marca, amostrado do logo oficial
 const BRAND_DARK = [138, 0, 25]; // base do degradê
 const WHITE = [255, 255, 255];
 

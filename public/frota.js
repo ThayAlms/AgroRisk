@@ -43,7 +43,7 @@
       ${isDemo ? `<div class="ai-callout"><span>✦ SÍNTESE DA IA</span><p>${escapeHtml(aiSummary)}</p><small>Apoio à decisão · não altera o score</small></div>` : ''}
       ${machine.notes ? `<p class="machine-notes">${escapeHtml(machine.notes)}</p>` : ''}
       <div class="machine-meta"><span>ÚLTIMA TELEMETRIA<b>${escapeHtml(timeAgo(machine.lastSeenAt))}</b></span><span>DISPOSITIVO<b>${escapeHtml(machine.deviceId)}</b></span></div>
-      <div class="machine-actions"><a href="/analise.html?deviceId=${encodeURIComponent(machine.deviceId)}">RELATÓRIO IA</a><a href="/sompo-agro-risk.html?deviceId=${encodeURIComponent(machine.deviceId)}">TELEMETRIA</a><button type="button" data-edit="${escapeHtml(machine.deviceId)}">EDITAR</button></div>
+      <div class="machine-actions"><a href="/analise.html?deviceId=${encodeURIComponent(machine.deviceId)}">RELATÓRIO IA</a><a href="/telemetria.html?deviceId=${encodeURIComponent(machine.deviceId)}">TELEMETRIA</a><button type="button" data-edit="${escapeHtml(machine.deviceId)}">EDITAR</button></div>
     </article>`;
   }
 

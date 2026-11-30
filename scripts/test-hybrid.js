@@ -22,7 +22,7 @@ async function call(handler, request) {
 }
 
 async function main() {
-  const dashboardHtml = readFileSync(join(__dirname, '..', 'public', 'sompo-agro-risk.html'), 'utf8');
+  const dashboardHtml = readFileSync(join(__dirname, '..', 'public', 'telemetria.html'), 'utf8');
   const mappingHtml = readFileSync(join(__dirname, '..', 'public', 'mapeamento-riscos.html'), 'utf8');
   const dashboardJs = readFileSync(join(__dirname, '..', 'public', 'dashboard-live.js'), 'utf8');
   assert.doesNotMatch(dashboardHtml, /class="card risk-mapping-card"/);

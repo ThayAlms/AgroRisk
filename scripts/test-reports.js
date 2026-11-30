@@ -134,14 +134,14 @@ async function testarEndpoint() {
   const deOutro = await invoke({ query: { groupBy: 'fazenda', deviceId: 'colheitadeira-01' }, user: { role: 'farmer', customerId: 'cust-farm-002', sub: 'x' } });
   assert.strictEqual(deOutro.body.summary.readings, 0, 'equipamento de outra carteira não pode aparecer no relatório');
 
-  // O parâmetro de cliente é ignorado para quem não é Sompo.
+  // O parâmetro de cliente é ignorado para quem não é seguradora.
   const tentativa = await invoke({ query: { groupBy: 'fazenda', customerId: 'cust-farm-003' }, user: farmer });
   assert.strictEqual(tentativa.body.scope.customerId, 'cust-farm-001', 'o produtor não escolhe a carteira que quer ver');
 
-  // A Sompo enxerga sem recorte de cliente.
-  const daSompo = await invoke({ query: { groupBy: 'regiao' }, user: { role: 'sompo', sub: 'user-sompo-demo' } });
-  assert.strictEqual(daSompo.body.scope.customerId, null);
-  assert.strictEqual(daSompo.body.groupBy, 'regiao');
+  // A seguradora enxerga sem recorte de cliente.
+  const daSeguradora = await invoke({ query: { groupBy: 'regiao' }, user: { role: 'seguradora', sub: 'user-seguradora-demo' } });
+  assert.strictEqual(daSeguradora.body.scope.customerId, null);
+  assert.strictEqual(daSeguradora.body.groupBy, 'regiao');
 
   // Os eventos da trilha de auditoria acompanham o relatório.
   await db.addSafetyLog('colheitadeira-01', 'critical', 'geofence', 'Equipamento saiu da área operacional segura', {});

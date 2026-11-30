@@ -24,7 +24,7 @@ async function main() {
 
   const base = process.env.PUBLIC_APP_URL || process.env.CLOUD_API_URL;
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
-  if (!base) { console.error('Defina PUBLIC_APP_URL (ex.: https://agrorisk-sompo.vercel.app).'); process.exit(1); }
+  if (!base) { console.error('Defina PUBLIC_APP_URL (ex.: https://seu-projeto.vercel.app).'); process.exit(1); }
   if (!secret) { console.error('Defina TELEGRAM_WEBHOOK_SECRET com um valor longo e aleatório.'); process.exit(1); }
 
   const url = new URL('/api/telegram-webhook', base).href;

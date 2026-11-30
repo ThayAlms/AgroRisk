@@ -70,7 +70,7 @@
       : result.governance?.latestModelVersion
         ? `Fórmula: ${result.source.formulaVersion} · último modelo: ${result.governance.latestModelVersion} (${result.governance.status}) · dataset: ${result.governance.datasetHash}`
         : `Fórmula: ${result.source.formulaVersion} · sem modelo preditivo treinado`;
-    $('telemetry-link').href = `/sompo-agro-risk.html?deviceId=${encodeURIComponent(deviceId)}`;
+    $('telemetry-link').href = `/telemetria.html?deviceId=${encodeURIComponent(deviceId)}`;
     $('mapping-link').href = `/mapeamento-riscos.html?deviceId=${encodeURIComponent(deviceId)}`;
     renderNarrative();
   }
@@ -106,7 +106,7 @@
       const events = await response.json();
       if (!response.ok) throw new Error(events.error || 'Falha ao carregar ocorrências');
       const selected = events.filter((event) => event.deviceId === deviceId);
-      $('event-history').innerHTML = selected.length ? selected.map((event) => `<div class="event-entry"><strong>${escapeHtml(eventTypeLabels[event.eventType] || event.eventType)} · ${escapeHtml(outcomeLabels[event.outcome] || event.outcome)}</strong><small>${new Date(event.eventAt).toLocaleString('pt-BR')} ${event.damageAmount ? `· dano estimado R$ ${Number(event.damageAmount).toLocaleString('pt-BR')}` : ''}</small><span class="event-status ${escapeHtml(event.verificationStatus)}">${event.verificationStatus === 'verified' ? 'VALIDADO PELA SOMPO' : event.verificationStatus === 'rejected' ? 'DESCARTADO' : 'AGUARDANDO VALIDAÇÃO'}</span></div>`).join('') : '<p class="empty-event">Nenhuma ocorrência registrada para esta máquina.</p>';
+      $('event-history').innerHTML = selected.length ? selected.map((event) => `<div class="event-entry"><strong>${escapeHtml(eventTypeLabels[event.eventType] || event.eventType)} · ${escapeHtml(outcomeLabels[event.outcome] || event.outcome)}</strong><small>${new Date(event.eventAt).toLocaleString('pt-BR')} ${event.damageAmount ? `· dano estimado R$ ${Number(event.damageAmount).toLocaleString('pt-BR')}` : ''}</small><span class="event-status ${escapeHtml(event.verificationStatus)}">${event.verificationStatus === 'verified' ? 'VALIDADO PELA SEGURADORA' : event.verificationStatus === 'rejected' ? 'DESCARTADO' : 'AGUARDANDO VALIDAÇÃO'}</span></div>`).join('') : '<p class="empty-event">Nenhuma ocorrência registrada para esta máquina.</p>';
     } catch (error) { $('event-history').innerHTML = `<p class="empty-event">${escapeHtml(error.message)}</p>`; }
   }
 
@@ -117,7 +117,7 @@
     try {
       const response = await fetch('/api/events', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Não foi possível registrar');
-      $('event-feedback').textContent = result.source === 'demo' ? 'Cenário salvo como demonstração; ele não entra no treinamento.' : 'Ocorrência enviada para validação da Sompo.';
+      $('event-feedback').textContent = result.source === 'demo' ? 'Cenário salvo como demonstração; ele não entra no treinamento.' : 'Ocorrência enviada para validação da seguradora.';
       event.currentTarget.reset(); setDefaultEventTime(); await loadEvents();
     } catch (error) { $('event-feedback').textContent = error.message; }
     finally { button.disabled = false; }

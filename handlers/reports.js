@@ -36,8 +36,8 @@ module.exports = async (request, response) => {
     const from = request.query?.from || null;
     const to = request.query?.to || null;
     const requestedDevice = request.query?.deviceId ? String(request.query.deviceId).slice(0, 80) : null;
-    // O perfil farmer enxerga apenas a própria carteira; o perfil sompo enxerga todas.
-    const customerId = request.user?.role === 'sompo' ? (request.query?.customerId || null) : (request.user?.customerId || null);
+    // O perfil farmer enxerga apenas a própria carteira; o perfil `seguradora` enxerga todas.
+    const customerId = request.user?.role === 'seguradora' ? (request.query?.customerId || null) : (request.user?.customerId || null);
 
     const period = resolvePeriod({ from, to });
     const escopo = { from: period.from, to: period.to, customerId, deviceId: requestedDevice };

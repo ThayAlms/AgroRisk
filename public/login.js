@@ -8,12 +8,11 @@
   fetch('/api/session', { cache: 'no-store' }).then(async (response) => {
     if (!response.ok) return;
     const { user } = await response.json();
-    location.replace(user.role === 'sompo' ? '/sompo.html' : '/frota.html');
+    location.replace(user.role === 'seguradora' ? '/seguradora.html' : '/frota.html');
   }).catch(() => {});
 
   document.querySelectorAll('[data-demo]').forEach((button) => button.addEventListener('click', () => {
     email.value = button.dataset.demo;
-    password.value = '123456789';
     feedback.textContent = '';
     email.focus();
   }));

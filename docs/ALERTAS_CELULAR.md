@@ -1,6 +1,6 @@
 # Alertas no celular do operador
 
-Atende à sugestão da Sompo na apresentação de 26/08/2026: levar o alerta de risco
+Atende à sugestão da seguradora na apresentação de 26/08/2026: levar o alerta de risco
 para fora da cabine, no aparelho de quem opera a máquina.
 
 O alerta sai por **dois canais independentes**, e o operador pode usar um, outro
@@ -114,10 +114,10 @@ pelo painel.
 2. Defina as variáveis no `.env.local` e na Vercel:
 
    ```
-   TELEGRAM_BOT_TOKEN=123456789:AA...
+   TELEGRAM_BOT_TOKEN=<token gerado pelo @BotFather>
    TELEGRAM_BOT_USERNAME=SeuBotAgroRisk
    TELEGRAM_WEBHOOK_SECRET=<valor longo e aleatório>
-   PUBLIC_APP_URL=https://agrorisk-sompo.vercel.app
+   PUBLIC_APP_URL=https://seu-projeto.vercel.app
    ```
 
 3. Registre o webhook no Telegram:
