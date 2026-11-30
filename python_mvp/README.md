@@ -1,4 +1,4 @@
-# Sompo AgroRisk — MVP Python (Sprint 3)
+# AgroRisk — MVP Python
 
 Backend inicial para transformar telemetria de uma colheitadeira em score, classificação e alertas de risco operacional. O projeto usa funções, condicionais e `pandas`, com responsabilidades separadas entre entrada, validação, processamento e saída.
 

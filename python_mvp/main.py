@@ -1,4 +1,4 @@
-"""Ponto de entrada do AgroRisk Sprint 3."""
+"""Ponto de entrada do MVP Python do AgroRisk."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from agrorisk.pipeline import executar_pipeline
 
 
 def criar_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="MVP de analise de risco operacional Sompo AgroRisk")
+    parser = argparse.ArgumentParser(description="MVP de analise de risco operacional AgroRisk")
     parser.add_argument("--entrada", choices=("simulada", "csv", "json"), default="simulada", help="Origem dos dados")
     parser.add_argument("--arquivo", help="Caminho do CSV/JSON quando aplicavel")
     parser.add_argument("--saida", default="output", help="Pasta dos relatorios")
