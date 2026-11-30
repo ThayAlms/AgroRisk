@@ -1,5 +1,7 @@
-Arthur Lins Ocanha
-570110
+Equipe sInApse - AgroRisk (Sprint 4)
+
+Silvio Dela Libera Neto
+572632
 
 Thainá Almeida Santos
 569110
@@ -7,8 +9,4 @@ Thainá Almeida Santos
 Vitor Barbosa Vitorino
 570475
 
-Silvio Dela Libera Neto
-572632
-
-Produção: https://vercel.com/thainasantos-1562s-projects/agrorisk-sompo/FyDNMcvFMtkRvPvNrXMCL3iD8HvC
-GitHub: https://github.com/ThayAlms/AgroRisk
+GitHub: https://github.com/Vitoriinoo/AgroRisk-1
