@@ -5,7 +5,7 @@ const rateLimit = require('../lib/login-rate-limit');
 
 const loginHtml = readFileSync(join(__dirname, '..', 'public', 'login.html'), 'utf8');
 const loginScript = readFileSync(join(__dirname, '..', 'public', 'login.js'), 'utf8');
-assert.ok(loginHtml.includes('Proteções de acesso ativas'));
+assert.ok(!loginHtml.includes('Proteções de acesso ativas'));
 assert.ok(loginHtml.includes('autocomplete="off"'));
 assert.ok(!loginHtml.includes('@agrorisk.demo'));
 assert.ok(!loginHtml.includes('data-demo='));
