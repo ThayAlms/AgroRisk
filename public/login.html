@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/login.css">
+  <link rel="stylesheet" href="/login.css?v=security-s4">
+  <link rel="stylesheet" href="/login-security.css?v=security-s4">
 </head>
 <body>
   <main class="login-shell">
@@ -27,24 +28,27 @@
 
     <section class="access-panel">
       <div class="access-inner">
-        <div class="access-heading"><span class="eyebrow">AMBIENTE SEGURO</span><h2>Entre na sua conta</h2><p>Você será direcionado automaticamente ao painel correspondente ao seu perfil.</p></div>
-        <form id="login-form">
-          <label><span>E-MAIL</span><input id="email" name="email" type="email" autocomplete="username" required placeholder="seuemail@empresa.com"></label>
+        <div class="access-heading"><span class="eyebrow">AMBIENTE SEGURO</span><h2>Acesso protegido</h2><p>Informe suas credenciais. Nenhuma senha de demonstração é exibida ou preenchida automaticamente.</p></div>
+        <form id="login-form" autocomplete="off">
+          <label><span>E-MAIL</span><input id="email" name="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="seuemail@empresa.com"></label>
           <label><span>SENHA</span><div class="password-field"><input id="password" name="password" type="password" autocomplete="off" required placeholder="Digite sua senha"><button id="toggle-password" type="button" aria-label="Mostrar senha">MOSTRAR</button></div></label>
-          <div id="login-feedback" class="feedback" role="alert"></div>
+          <div id="login-feedback" class="feedback" role="alert" aria-live="polite"></div>
           <button id="login-submit" class="login-button" type="submit">ACESSAR PLATAFORMA <span>→</span></button>
         </form>
 
-        <div class="demo-access">
-          <div class="demo-title"><span>CONTAS DE DEMONSTRAÇÃO</span><i></i></div>
-          <button type="button" data-demo="produtor@agrorisk.demo"><span class="demo-icon farmer">F</span><span><strong>Portal do produtor</strong><small>produtor@agrorisk.demo</small></span><b>USAR</b></button>
-          <button type="button" data-demo="seguradora@agrorisk.demo"><span class="demo-icon seguradora">S</span><span><strong>Central corporativa da seguradora</strong><small>seguradora@agrorisk.demo</small></span><b>USAR</b></button>
-          <p>A senha das contas de demonstração é informada no documento de entrega.</p>
+        <div class="security-access" aria-label="Proteções de acesso ativas">
+          <div class="security-head"><span class="security-shield">✓</span><span><strong>Proteções de acesso ativas</strong><small>Defesa em camadas para contas e sessões</small></span></div>
+          <ul>
+            <li><span>Senha protegida por hash e salt</span><b>ATIVO</b></li>
+            <li><span>Bloqueio contra tentativas repetidas</span><b>ATIVO</b></li>
+            <li><span>Sessão segura, HttpOnly e temporária</span><b>ATIVO</b></li>
+          </ul>
+          <p>As credenciais demonstrativas são fornecidas de forma privada e devem ser digitadas manualmente.</p>
         </div>
       </div>
       <footer>Ambiente demonstrativo · Dados protegidos por sessão autenticada</footer>
     </section>
   </main>
-  <script src="/login.js"></script>
+  <script src="/login.js?v=security-s4"></script>
 </body>
 </html>

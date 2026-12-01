@@ -4,6 +4,19 @@
   const password = document.getElementById('password');
   const feedback = document.getElementById('login-feedback');
   const submit = document.getElementById('login-submit');
+  const togglePassword = document.getElementById('toggle-password');
+
+  function clearAutofill() {
+    if (document.activeElement === email || document.activeElement === password) return;
+    email.value = '';
+    password.value = '';
+    password.type = 'password';
+    togglePassword.textContent = 'MOSTRAR';
+  }
+
+  window.addEventListener('pageshow', clearAutofill);
+  requestAnimationFrame(clearAutofill);
+  setTimeout(clearAutofill, 250);
 
   fetch('/api/session', { cache: 'no-store' }).then(async (response) => {
     if (!response.ok) return;
@@ -11,13 +24,7 @@
     location.replace(user.role === 'seguradora' ? '/seguradora.html' : '/frota.html');
   }).catch(() => {});
 
-  document.querySelectorAll('[data-demo]').forEach((button) => button.addEventListener('click', () => {
-    email.value = button.dataset.demo;
-    feedback.textContent = '';
-    password.focus();
-  }));
-
-  document.getElementById('toggle-password').addEventListener('click', (event) => {
+  togglePassword.addEventListener('click', (event) => {
     const visible = password.type === 'text';
     password.type = visible ? 'password' : 'text';
     event.currentTarget.textContent = visible ? 'MOSTRAR' : 'OCULTAR';
@@ -33,12 +40,17 @@
       password.value = '';
       password.type = 'password';
       document.getElementById('toggle-password').textContent = 'MOSTRAR';
-      const response = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+      const response = await fetch('/api/login', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Não foi possível entrar');
+      if (!response.ok) {
+        const error = new Error(result.error || 'Não foi possível entrar');
+        error.status = response.status;
+        throw error;
+      }
       location.assign(result.redirect);
     } catch (error) {
       feedback.textContent = error.message;
+      feedback.dataset.status = error.status === 429 ? 'blocked' : 'error';
       submit.disabled = false;
       submit.firstChild.textContent = 'ACESSAR PLATAFORMA ';
     }

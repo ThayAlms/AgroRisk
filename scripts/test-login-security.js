@@ -1,5 +1,15 @@
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const rateLimit = require('../lib/login-rate-limit');
+
+const loginHtml = readFileSync(join(__dirname, '..', 'public', 'login.html'), 'utf8');
+const loginScript = readFileSync(join(__dirname, '..', 'public', 'login.js'), 'utf8');
+assert.ok(loginHtml.includes('Proteções de acesso ativas'));
+assert.ok(loginHtml.includes('autocomplete="off"'));
+assert.ok(!loginHtml.includes('@agrorisk.demo'));
+assert.ok(!loginHtml.includes('data-demo='));
+assert.ok(loginScript.includes('clearAutofill'));
 
 const request = { headers: { 'x-forwarded-for': '203.0.113.10' } };
 const email = 'usuario@exemplo.invalid';
